@@ -1,0 +1,30 @@
+{
+  "name": "MobileKit DS Generator",
+  "id": "000000000000000000",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
+  "menu": [
+    { "name": "🚀 Generate Design System", "command": "generate-all" },
+    { "separator": true },
+    { "name": "Foundations", "menu": [
+      { "name": "🎨 Colors (Variables)", "command": "generate-colors" },
+      { "name": "🔤 Typography (Text Styles)", "command": "generate-typography" },
+      { "name": "📏 Spacing & Grid", "command": "generate-spacing" },
+      { "name": "⬜ Corner Radius", "command": "generate-radius" }
+    ]},
+    { "name": "Components", "menu": [
+      { "name": "🔘 Buttons", "command": "generate-buttons" },
+      { "name": "📝 Inputs & Forms", "command": "generate-inputs" },
+      { "name": "🧭 Navigation", "command": "generate-navigation" },
+      { "name": "💬 Feedback", "command": "generate-feedback" }
+    ]},
+    { "separator": true },
+    { "name": "📋 Documentation", "command": "generate-docs" }
+  ]
+}

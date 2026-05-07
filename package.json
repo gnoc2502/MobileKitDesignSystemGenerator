@@ -1,0 +1,16 @@
+{
+  "name": "mobilekit-ds-generator",
+  "version": "1.0.1",
+  "description": "MobileKit DS Generator — generate a full mobile design system in Figma with one click",
+  "main": "dist/code.js",
+  "scripts": {
+    "build": "node esbuild.js && node copy-ui.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.109.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.4.0"
+  }
+}

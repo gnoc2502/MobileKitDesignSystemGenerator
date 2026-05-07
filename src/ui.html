@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0F0F12;
+      color: #E4E4E7;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ──────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #1E3A8A 0%, #7C3AED 50%, #2563EB 100%);
+      padding: 20px 20px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .header p {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Content ─────────────────────────────── */
+    .content {
+      padding: 16px 16px 8px;
+    }
+
+    /* ── Section ─────────────────────────────── */
+    .section {
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #71717A;
+      margin-bottom: 8px;
+    }
+
+    /* ── Module Cards ────────────────────────── */
+    .module-card {
+      background: #18181B;
+      border: 1px solid #27272A;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .module-card:hover {
+      background: #1F1F23;
+      border-color: #3F3F46;
+    }
+    .module-card.selected {
+      border-color: #2563EB;
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .module-icon {
+      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #27272A;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .module-card.selected .module-icon {
+      background: rgba(37, 99, 235, 0.2);
+    }
+
+    .module-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .module-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: #E4E4E7;
+    }
+    .module-desc {
+      font-size: 10px;
+      color: #71717A;
+      margin-top: 1px;
+    }
+
+    .module-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid #3F3F46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .module-card.selected .module-check {
+      background: #2563EB;
+      border-color: #2563EB;
+    }
+    .module-check svg {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .module-card.selected .module-check svg {
+      opacity: 1;
+    }
+
+    /* ── Quick Select ────────────────────────── */
+    .quick-btns {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .quick-btn {
+      flex: 1;
+      padding: 6px 0;
+      border: 1px solid #27272A;
+      border-radius: 6px;
+      background: #18181B;
+      color: #A1A1AA;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .quick-btn:hover {
+      background: #1F1F23;
+      color: #E4E4E7;
+    }
+
+    /* ── Generate Button ─────────────────────── */
+    .footer {
+      padding: 12px 16px 16px;
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(to top, #0F0F12 80%, transparent);
+    }
+    .generate-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .generate-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+    }
+    .generate-btn:active {
+      transform: translateY(0);
+    }
+    .generate-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ── Progress ─────────────────────────────── */
+    .progress-section {
+      display: none;
+      padding: 0 16px 12px;
+    }
+    .progress-section.visible {
+      display: block;
+    }
+    .progress-bar-track {
+      height: 4px;
+      background: #27272A;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563EB, #7C3AED);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    .progress-msg {
+      font-size: 11px;
+      color: #71717A;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🧩 MobileKit DS Generator</h1>
+    <p>Generate a complete Design System with one click</p>
+  </div>
+
+  <div class="content">
+    <div class="section">
+      <div class="section-title">Quick Select</div>
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="selectAll()">Select All</button>
+        <button class="quick-btn" onclick="selectNone()">Deselect All</button>
+        <button class="quick-btn" onclick="selectFoundations()">Foundations</button>
+        <button class="quick-btn" onclick="selectComponents()">Components</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Foundations</div>
+
+      <div class="module-card selected" data-module="colors" onclick="toggleModule(this)">
+        <div class="module-icon">🎨</div>
+        <div class="module-info">
+          <div class="module-name">Color System</div>
+          <div class="module-desc">Primitive + Semantic • Light/Dark modes</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="module-card selected" data-module="typography" onclick="toggleModule(this)">
+        <div class="module-icon">🔤</div>
+        <div class="module-info">
+          <div class="module-name">Typography</div>
+          <div class="module-desc">Text Styles • H1–H6, Body, Caption, Button</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="module-card selected" data-module="spacing" onclick="toggleModule(this)">
+        <div class="module-icon">📏</div>
+        <div class="module-info">
+          <div class="module-name">Spacing & Grid</div>
+          <div class="module-desc">4px base scale • Mobile 4-column grid</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="module-card selected" data-module="radius" onclick="toggleModule(this)">
+        <div class="module-icon">⬜</div>
+        <div class="module-info">
+          <div class="module-name">Corner Radius</div>
+          <div class="module-desc">Primitive + Semantic aliases</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Components</div>
+
+      <div class="module-card selected" data-module="buttons" onclick="toggleModule(this)">
+        <div class="module-icon">🔘</div>
+        <div class="module-info">
+          <div class="module-name">Buttons</div>
+          <div class="module-desc">Primary, Secondary, Outline, Ghost • 4 states</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="module-card selected" data-module="inputs" onclick="toggleModule(this)">
+        <div class="module-icon">📝</div>
+        <div class="module-info">
+          <div class="module-name">Inputs & Forms</div>
+          <div class="module-desc">Text Input, Checkbox, Radio, Switch, Search</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="module-card selected" data-module="navigation" onclick="toggleModule(this)">
+        <div class="module-icon">🧭</div>
+        <div class="module-info">
+          <div class="module-name">Navigation</div>
+          <div class="module-desc">Tab Bar, Nav Bar, Stepper</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="module-card selected" data-module="feedback" onclick="toggleModule(this)">
+        <div class="module-icon">💬</div>
+        <div class="module-info">
+          <div class="module-name">Feedback</div>
+          <div class="module-desc">Toast, Modal, Progress Bar, Loader</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Documentation</div>
+
+      <div class="module-card selected" data-module="docs" onclick="toggleModule(this)">
+        <div class="module-icon">📋</div>
+        <div class="module-info">
+          <div class="module-name">Documentation & Guidelines</div>
+          <div class="module-desc">Variables guide, Naming convention</div>
+        </div>
+        <div class="module-check">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section" id="progressSection">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-msg" id="progressMsg">Preparing…</div>
+  </div>
+
+  <div class="footer">
+    <button class="generate-btn" id="generateBtn" onclick="generate()">
+      🚀 Generate Design System
+    </button>
+  </div>
+
+  <script>
+    function toggleModule(el) {
+      el.classList.toggle('selected');
+    }
+
+    function selectAll() {
+      document.querySelectorAll('.module-card').forEach(c => c.classList.add('selected'));
+    }
+    function selectNone() {
+      document.querySelectorAll('.module-card').forEach(c => c.classList.remove('selected'));
+    }
+    function selectFoundations() {
+      selectNone();
+      ['colors','typography','spacing','radius'].forEach(m => {
+        const el = document.querySelector(`[data-module="${m}"]`);
+        if (el) el.classList.add('selected');
+      });
+    }
+    function selectComponents() {
+      selectNone();
+      ['buttons','inputs','navigation','feedback'].forEach(m => {
+        const el = document.querySelector(`[data-module="${m}"]`);
+        if (el) el.classList.add('selected');
+      });
+    }
+
+    function generate() {
+      const selected = Array.from(document.querySelectorAll('.module-card.selected'))
+        .map(el => el.dataset.module);
+
+      if (selected.length === 0) return;
+
+      document.getElementById('generateBtn').disabled = true;
+      document.getElementById('progressSection').classList.add('visible');
+
+      parent.postMessage({
+        pluginMessage: { type: 'generate', modules: selected }
+      }, '*');
+    }
+
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (!msg) return;
+
+      if (msg.type === 'progress') {
+        document.getElementById('progressFill').style.width = msg.percent + '%';
+        document.getElementById('progressMsg').textContent = msg.message;
+      }
+      if (msg.type === 'done') {
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('progressMsg').textContent = '✅ All done!';
+        document.getElementById('generateBtn').disabled = false;
+        document.getElementById('generateBtn').textContent = '✅ Done! Generate Again?';
+      }
+      if (msg.type === 'error') {
+        document.getElementById('progressMsg').textContent = '❌ ' + msg.message;
+        document.getElementById('generateBtn').disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
